@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gateway Pix — Receba direto, sem comissão</title>
+<style>
+  :root { --pix: #32bcad; --pix-dark: #1e8a7d; --ink: #1c1c1c; --muted: #666; --line: #e5e5e5; --bg: #f6f7f7; --card: #fff; --danger: #c0392b; --ok: #1e8a7d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 14px 48px; }
+  header { background: var(--pix); color: #fff; padding: 22px 14px 18px; }
+  header .inner { max-width: 480px; margin: 0 auto; }
+  header h1 { font-size: 26px; letter-spacing: -0.5px; }
+  header p { font-size: 14px; opacity: .95; margin-top: 4px; }
+  .badge { display: inline-block; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 3px 10px; font-size: 12px; margin-top: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .card h2 { font-size: 17px; margin-bottom: 6px; }
+  .card p.small { font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 13px; font-size: 14px; cursor: pointer; min-height: 44px; }
+  .chip.sel { border-color: var(--pix); background: #eafaf7; color: var(--pix-dark); font-weight: 700; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 4px; color: #333; }
+  input, textarea, select { width: 100%; font-size: 16px; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  input:focus, textarea:focus { outline: 2px solid var(--pix); border-color: var(--pix); }
+  .btn { display: block; width: 100%; min-height: 52px; border: none; border-radius: 12px; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 14px; padding: 12px; }
+  .btn-pix { background: var(--pix); color: #fff; }
+  .btn-pix:active { background: var(--pix-dark); }
+  .btn-ghost { background: #fff; color: var(--pix-dark); border: 1.5px solid var(--pix); }
+  .btn-wa { background: #25d366; color: #fff; }
+  .btn-danger { background: #fff; color: var(--danger); border: 1.5px solid var(--danger); font-size: 14px; min-height: 44px; }
+  .btn-small { min-height: 44px; font-size: 14px; margin-top: 8px; }
+  .qr-box { text-align: center; padding: 8px 0 4px; }
+  .qr-box img { width: 240px; height: 240px; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: #fff; }
+  .amount-big { font-size: 34px; font-weight: 900; text-align: center; letter-spacing: -1px; }
+  .prod-big { text-align: center; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+  .receiver { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .copia { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; word-break: break-all; background: #f0f0f0; border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 10px; text-align: left; }
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 7px 0 7px 34px; position: relative; font-size: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: var(--pix); color: #fff; font-size: 13px; font-weight: 800; text-align: center; line-height: 24px; }
+  .honest { background: #fff8e1; border: 1px solid #f0d98c; }
+  .honest h2 { color: #7a5b00; }
+  .honest ul { margin: 8px 0 0 18px; font-size: 13px; }
+  .honest li { margin-bottom: 6px; }
+  .charge { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14px; }
+  .charge .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .charge .amt { font-weight: 900; font-size: 16px; }
+  .tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+  .tag-wait { background: #fff3cd; color: #7a5b00; }
+  .tag-ok { background: #d4edda; color: #155724; }
+  .charge .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .charge .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .charge .actions button { flex: 1; min-height: 40px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-confirm { background: var(--ok); color: #fff; border: none; }
+  .btn-del { background: #fff; color: var(--danger); border: 1px solid var(--danger); }
+  details { margin-top: 10px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--pix-dark); padding: 6px 0; }
+  .hidden { display: none !important; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #222; color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 14px; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 92vw; text-align: center; }
+  .toast.show { opacity: 1; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+  footer b { color: var(--pix-dark); }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>Gateway Pix</h1>
+    <p>Receba direto na sua conta. Sem comissão. Sem intermediário. Sem mensalidade.</p>
+    <span class="badge">100% grátis • Código aberto • Roda no seu celular</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ VISÃO DE PAGAMENTO (quem abre o link) ============ -->
+  <section id="pay-view" class="hidden">
+    <div class="card">
+      <p class="prod-big" id="pay-product">Produto</p>
+      <p class="amount-big" id="pay-amount">R$ 0,00</p>
+      <p class="receiver" id="pay-receiver">Para: —</p>
+      <div class="qr-box"><img id="pay-qr" alt="QR Code Pix"></div>
+      <p class="small" style="text-align:center">Aponte a câmera do aplicativo do seu banco para o QR Code, ou use o Pix copia e cola:</p>
+      <div class="copia" id="pay-copia"></div>
+      <button class="btn btn-ghost btn-small" id="btn-copy-copia">Copiar código Pix</button>
+      <button class="btn btn-wa" id="btn-paid">Já paguei — enviar comprovante no WhatsApp</button>
+      <button class="btn btn-ghost btn-small" id="btn-back">← Voltar</button>
+      <p class="small" style="margin-top:10px; text-align:center">Depois de pagar, toque no botão verde e envie o comprovante. O vendedor confirma e entrega.</p>
+    </div>
+  </section>
+
+  <!-- ============ VISÃO DO VENDEDOR ============ -->
+  <section id="sell-view">
+    <div class="card">
+      <h2>Nova cobrança</h2>
+      <p class="small">Escolha o produto ou digite o valor. O QR Code Pix sai na hora.</p>
+      <div class="chips" id="product-chips"></div>
+      <label for="f-desc">O que está vendendo</label>
+      <input id="f-desc" type="text" maxlength="60" placeholder="Ex: Pack com 15 posts para 2027">
+      <label for="f-amount">Valor (R$)</label>
+      <input id="f-amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="50,00">
+      <button class="btn btn-pix" id="btn-generate">Gerar QR Code Pix</button>
+    </div>
+
+    <div class="card hidden" id="result-card">
+      <h2>Cobrança gerada</h2>
+      <p class="prod-big" id="res-product"></p>
+      <p class="amount-big" id="res-amount"></p>
+      <div class="qr-box"><img id="res-qr" alt="QR Code Pix"></div>
+      <div class="copia" id="res-copia"></div>
+      <button class="btn btn-ghost btn-small" id="btn-copy-copia-2">Copiar código Pix</button>
+      <button class="btn btn-pix btn-small" id="btn-copy-link">Copiar link de pagamento</button>
+      <button class="btn btn-wa btn-small" id="btn-share-wa">Enviar link no WhatsApp</button>
+      <p class="small" style="margin-top:10px">Mande o link ou o QR para o cliente. Ele paga no aplicativo do banco e te manda o comprovante no WhatsApp.</p>
+    </div>
+
+    <div class="card">
+      <h2>Como vender com isso</h2>
+      <ol class="steps">
+        <li>Escolha o produto e o valor, e gere o QR Code Pix.</li>
+        <li>Mande o link ou o QR no WhatsApp do cliente.</li>
+        <li>O cliente paga no aplicativo do banco (qualquer banco).</li>
+        <li>Ele te manda o comprovante no WhatsApp.</li>
+        <li>Você marca como recebido aqui embaixo e entrega.</li>
+      </ol>
+    </div>
+
+    <div class="card" id="charges-card">
+      <h2>Minhas cobranças</h2>
+      <p class="small">Salvas neste aparelho. Marque como recebido quando o dinheiro cair.</p>
+      <div id="charges-list"></div>
+      <p class="small hidden" id="charges-empty">Nenhuma cobrança ainda. Gere a primeira acima.</p>
+    </div>
+
+    <div class="card honest">
+      <h2>O que é real e o que não é</h2>
+      <ul>
+        <li><b>REAL:</b> o QR Code Pix é válido, no padrão do Banco Central. O dinheiro cai direto na conta de quem recebe, sem comissão — o Pix não cobra de quem recebe (pessoa física) e este gateway não cobra nada.</li>
+        <li><b>REAL:</b> o link de pagamento abre a tela de pagar com valor e QR certos.</li>
+        <li><b>NÃO É AUTOMÁTICO:</b> este gateway não lê SMS nem notificações do banco. A confirmação é pelo comprovante que o comprador envia no WhatsApp, ou o vendedor marca como recebido. Nenhum site confirma Pix sozinho sem acesso à conta do banco.</li>
+        <li><b>NÃO TEM CÓDIGO POR WHATSAPP:</b> a validação por código (OTP) do vídeo original precisa de um robô conectado ao WhatsApp do vendedor. Não está nesta versão — a validação aqui é o comprovante enviado pelo cliente.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Recebedor</h2>
+      <p class="small">Quem recebe o Pix. A chave Pix é pública por natureza — é assim que as pessoas te pagam.</p>
+      <details>
+        <summary>Alterar recebedor</summary>
+        <label for="s-name">Nome de quem recebe</label>
+        <input id="s-name" type="text" maxlength="60">
+        <label for="s-key">Chave Pix</label>
+        <input id="s-key" type="text" placeholder="(21) 98125-2022">
+        <label for="s-city">Cidade</label>
+        <input id="s-city" type="text" maxlength="30">
+        <label for="s-wa">WhatsApp para o comprovante (só números, com DDD)</label>
+        <input id="s-wa" type="tel" placeholder="21920509490">
+        <button class="btn btn-pix btn-small" id="btn-save-settings">Salvar recebedor</button>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <b>Gateway Pix</b> — sem comissão, sem intermediário.<br>
+    O Pix é do Banco Central do Brasil. Este site não guarda senha nem dado de banco.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="qrcode.min.js"></script>
+<script src="pix.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
